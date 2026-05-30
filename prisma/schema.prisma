@@ -1,0 +1,258 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// ─────────────────────────────────────────────
+//  Users  (volunteers AND organizations share one table)
+// ─────────────────────────────────────────────
+model User {
+  id                Int      @id @default(autoincrement())
+  name              String   @db.VarChar(100)
+  email             String   @unique @db.VarChar(100)
+  password          String   @db.VarChar(255)
+  role              UserRole
+  bio               String?  @db.Text
+  vision            String?  @db.Text
+  availability_days String?  @db.Text
+  interests         String?  @db.Text
+  profile_pic       String?  @db.VarChar(255)
+  phone             String?  @db.VarChar(20)
+  website           String?  @db.VarChar(255)
+  birthday          DateTime? @db.Date
+  gender            String?  @db.VarChar(20)
+  location          String?  @db.VarChar(255)
+  created_at        DateTime @default(now())
+
+  // Relations
+  events            Event[]          @relation("OrgEvents")
+  applications      Application[]    @relation("UserApplications")
+  skills            UserSkill[]
+  attendance        Attendance[]
+  feedbackGiven     Feedback[]       @relation("FeedbackByOrg")
+  feedbackReceived  Feedback[]       @relation("FeedbackForVolunteer")
+  ratingsGiven      EventRating[]    @relation("RatingsByOrg")
+  ratingsReceived   EventRating[]    @relation("RatingsForVolunteer")
+  messagesSent      Message[]        @relation("MessagesSent")
+  messagesReceived  Message[]        @relation("MessagesReceived")
+  notifications     Notification[]
+
+  @@map("users")
+}
+
+enum UserRole {
+  volunteer
+  organization
+}
+
+// ─────────────────────────────────────────────
+//  Events
+// ─────────────────────────────────────────────
+model Event {
+  id                  Int         @id @default(autoincrement())
+  org_id              Int?
+  title               String      @db.VarChar(100)
+  description         String      @db.Text
+  banner_image        String?     @db.VarChar(255)
+  category            String?     @default("General") @db.VarChar(100)
+  event_date          DateTime
+  end_date            DateTime?
+  duration_hours      Int?        @default(1)
+  location            String?     @db.VarChar(100)
+  required_volunteers Int?        @default(1)
+  status              EventStatus @default(open)
+  created_at          DateTime    @default(now())
+
+  // Relations
+  org          User?         @relation("OrgEvents", fields: [org_id], references: [id], onDelete: Cascade)
+  applications Application[]
+  skills       EventSkill[]
+  attendance   Attendance[]
+  feedback     Feedback[]
+  ratings      EventRating[]
+  messages     Message[]
+
+  @@map("events")
+}
+
+enum EventStatus {
+  open
+  closed
+  completed
+}
+
+// ─────────────────────────────────────────────
+//  Skills
+// ─────────────────────────────────────────────
+model Skill {
+  id         Int         @id @default(autoincrement())
+  skill_name String      @unique @db.VarChar(50)
+
+  users      UserSkill[]
+  events     EventSkill[]
+
+  @@map("skills")
+}
+
+model UserSkill {
+  user_id  Int
+  skill_id Int
+
+  user  User  @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  skill Skill @relation(fields: [skill_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, skill_id])
+  @@map("user_skills")
+}
+
+model EventSkill {
+  event_id Int
+  skill_id Int
+  weight   Int @default(1)
+
+  event Event @relation(fields: [event_id], references: [id], onDelete: Cascade)
+  skill Skill @relation(fields: [skill_id], references: [id], onDelete: Cascade)
+
+  @@id([event_id, skill_id])
+  @@map("event_skills")
+}
+
+// ─────────────────────────────────────────────
+//  Applications
+// ─────────────────────────────────────────────
+model Application {
+  id               Int               @id @default(autoincrement())
+  event_id         Int?
+  user_id          Int?
+  match_score      Int?              @default(0)
+  match_details    String?           @db.Text
+  status           ApplicationStatus @default(pending)
+  applied_at       DateTime          @default(now())
+  selection_status SelectionStatus?
+
+  event Event? @relation(fields: [event_id], references: [id], onDelete: Cascade)
+  user  User?  @relation("UserApplications", fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("applications")
+}
+
+enum ApplicationStatus {
+  pending
+  approved
+  rejected
+  completed
+  no_show
+  cancelled
+  withdrawn
+}
+
+enum SelectionStatus {
+  selected
+  rejected
+}
+
+// ─────────────────────────────────────────────
+//  Attendance
+// ─────────────────────────────────────────────
+model Attendance {
+  id          Int              @id @default(autoincrement())
+  event_id    Int
+  user_id     Int
+  status      AttendanceStatus
+  recorded_at DateTime         @default(now())
+
+  event Event @relation(fields: [event_id], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("attendance")
+}
+
+enum AttendanceStatus {
+  present
+  absent
+  excused
+}
+
+// ─────────────────────────────────────────────
+//  Feedback  (org → volunteer)
+// ─────────────────────────────────────────────
+model Feedback {
+  id                 Int      @id @default(autoincrement())
+  event_id           Int
+  volunteer_id       Int
+  org_id             Int
+  rating_punctuality Int?
+  rating_commitment  Int?
+  rating_skill       Int?
+  rating_teamwork    Int?
+  rating_impact      Int?
+  comment            String?  @db.Text
+  created_at         DateTime @default(now())
+
+  event     Event @relation(fields: [event_id], references: [id], onDelete: Cascade)
+  volunteer User  @relation("FeedbackForVolunteer", fields: [volunteer_id], references: [id], onDelete: Cascade)
+  org       User  @relation("FeedbackByOrg", fields: [org_id], references: [id], onDelete: Cascade)
+
+  @@map("feedback")
+}
+
+// ─────────────────────────────────────────────
+//  Event Ratings  (volunteer → event/org)
+// ─────────────────────────────────────────────
+model EventRating {
+  id                   Int      @id @default(autoincrement())
+  event_id             Int
+  volunteer_id         Int
+  org_id               Int
+  rating_organization  Int      @default(5) @db.TinyInt
+  rating_communication Int      @default(5) @db.TinyInt
+  rating_event_quality Int      @default(5) @db.TinyInt
+  comment              String?  @db.Text
+  created_at           DateTime @default(now())
+
+  event     Event @relation(fields: [event_id], references: [id], onDelete: Cascade)
+  volunteer User  @relation("RatingsForVolunteer", fields: [volunteer_id], references: [id], onDelete: Cascade)
+  org       User  @relation("RatingsByOrg", fields: [org_id], references: [id], onDelete: Cascade)
+
+  @@unique([event_id, volunteer_id])
+  @@map("event_ratings")
+}
+
+// ─────────────────────────────────────────────
+//  Messages
+// ─────────────────────────────────────────────
+model Message {
+  id          Int      @id @default(autoincrement())
+  event_id    Int
+  sender_id   Int
+  receiver_id Int
+  body        String   @db.Text
+  is_read     Boolean  @default(false)
+  created_at  DateTime @default(now())
+
+  event    Event @relation(fields: [event_id], references: [id], onDelete: Cascade)
+  sender   User  @relation("MessagesSent", fields: [sender_id], references: [id], onDelete: Cascade)
+  receiver User  @relation("MessagesReceived", fields: [receiver_id], references: [id], onDelete: Cascade)
+
+  @@map("messages")
+}
+
+// ─────────────────────────────────────────────
+//  Notifications
+// ─────────────────────────────────────────────
+model Notification {
+  id         Int      @id @default(autoincrement())
+  user_id    Int
+  type       String   @db.VarChar(50)
+  message    String   @db.Text
+  link       String?  @default("#") @db.VarChar(255)
+  is_read    Boolean  @default(false)
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+}

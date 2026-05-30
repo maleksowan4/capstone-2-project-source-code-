@@ -1,0 +1,950 @@
+/* Voulnet UI - Ultra-Pro Design System */
+
+:root {
+  /* Core Palette - Deep Navy & Vibrant Blue */
+  --color-primary: #2563EB;
+  /* Blue 600 */
+  --color-primary-dark: #1E40AF;
+  /* Blue 800 */
+  --color-accent: #7C3AED;
+  /* Violet 600 */
+  --color-surface: #F8FAFC;
+  /* Slate 50 */
+  --color-surface-card: #FFFFFF;
+  --color-border: #E2E8F0;
+  /* Slate 200 */
+  --color-text-main: #0F172A;
+  /* Slate 900 */
+  --color-text-muted: #64748B;
+  /* Slate 500 */
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --tracking-tight: -0.025em;
+
+  /* Animation */
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1.0);
+  /* Smooth Snappy */
+
+  /* Glassmorphism - Premium Apple-like */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -1px rgba(0, 0, 0, 0.03),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  --glass-blur: 20px;
+  --glass-saturate: 180%;
+
+  /* Animation Variables */
+  --spring-easing: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Dark Mode specific shadows */
+  --box-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Brand Utility Classes (Failsafe for CDN Tailwind) */
+.bg-primary {
+  background-color: var(--color-primary) !important;
+}
+
+.bg-accent {
+  background-color: var(--color-accent) !important;
+}
+
+.text-primary {
+  color: var(--color-primary) !important;
+}
+
+.text-main {
+  color: var(--color-text-main) !important;
+}
+
+.text-muted {
+  color: var(--color-text-muted) !important;
+}
+
+.bg-card {
+  background-color: var(--color-surface-card) !important;
+}
+
+.bg-main {
+  background-color: var(--color-surface) !important;
+}
+
+.border-border {
+  border-color: var(--color-border) !important;
+}
+
+.dark {
+  --color-surface: #020617;
+  --color-surface-card: #0F172A;
+  --color-text-main: #F8FAFC;
+  --color-text-muted: #94A3B8;
+
+  --glass-bg: rgba(15, 23, 42, 0.8);
+  --glass-border: rgba(30, 41, 59, 0.5);
+  --color-border: #1E293B;
+
+  --border-color: rgba(30, 41, 59, 1);
+}
+
+[dir='rtl'] {
+  font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-surface);
+  color: var(--color-text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  /* Prevent horizontal scroll from animations */
+}
+
+/* --- TYPOGRAPHY --- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text-main);
+}
+
+.text-main {
+  color: var(--color-text-main) !important;
+}
+
+.text-muted {
+  color: var(--color-text-muted) !important;
+}
+
+.bg-main {
+  background-color: var(--color-surface) !important;
+}
+
+.bg-card {
+  background-color: var(--color-surface-card) !important;
+}
+
+.border-border {
+  border-color: var(--color-border) !important;
+}
+
+/* Notification Badge */
+.notif-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  background-color: #ef4444;
+  /* red-500 */
+  color: white;
+  font-size: 10px;
+  font-weight: 900;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 20;
+}
+
+.dark .notif-badge {
+  border-color: #020617;
+  /* Matches slate-950 */
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* --- COMPONENTS --- */
+
+/* Animated Dashboard Headers - Aurora */
+@keyframes auroraPan {
+  0% {
+    transform: translateX(-10%) scale(1.1);
+  }
+
+  50% {
+    transform: translateX(10%) scale(1);
+  }
+
+  100% {
+    transform: translateX(-10%) scale(1.1);
+  }
+}
+
+.bg-aurora {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+.aurora-layer {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.08), transparent 60%),
+    radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.08), transparent 50%);
+  animation: auroraPan 20s ease-in-out infinite;
+}
+
+.dark .aurora-layer {
+  background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.15), transparent 60%),
+    radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.15), transparent 50%);
+}
+
+/* Glass Panel (The Core Visual) */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  padding: 1.5rem;
+  /* Reduced from default p-8 (2rem) */
+}
+
+/* Navbar Specific Glass */
+.nav-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  border-bottom: 1px solid var(--glass-border);
+  transition: all 0.3s var(--ease-apple);
+}
+
+
+/* Bento Grid Card */
+.bento-card {
+  background: var(--color-surface-card);
+  border-radius: 1rem;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--box-shadow-sm);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  position: relative;
+}
+
+.bento-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.05),
+    0 4px 6px -2px rgba(0, 0, 0, 0.025);
+  border-color: rgba(37, 99, 235, 0.2);
+}
+
+/* RTL Adjustments */
+[dir='rtl'] .ml-auto {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+[dir='rtl'] .mr-auto {
+  margin-right: 0 !important;
+  margin-left: auto !important;
+}
+
+[dir='rtl'] .text-right {
+  text-align: left !important;
+}
+
+[dir='rtl'] .text-left {
+  text-align: right !important;
+}
+
+[dir='rtl'] .border-l {
+  border-left-width: 0;
+  border-right-width: 1px;
+}
+
+[dir='rtl'] .pl-6 {
+  padding-left: 0 !important;
+  padding-right: 1.5rem !important;
+}
+
+[dir='rtl'] .pr-6 {
+  padding-right: 0 !important;
+  padding-left: 1.5rem !important;
+}
+
+[dir='rtl'] .origin-top-right {
+  transform-origin: top left !important;
+}
+
+[dir='rtl'] .right-0 {
+  left: 0 !important;
+  right: auto !important;
+}
+
+[dir='rtl'] .-right-3 {
+  right: auto !important;
+  left: -0.75rem !important;
+}
+
+/* Link Hover Animation */
+.link-hover {
+  position: relative;
+}
+
+.link-hover::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--color-primary);
+  transform-origin: bottom right;
+  transition: transform 0.25s ease-out;
+}
+
+.link-hover:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Premium Button */
+.btn-premium {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s var(--ease-apple);
+  z-index: 1;
+}
+
+.btn-premium::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+  z-index: -1;
+}
+
+.btn-premium:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.3);
+}
+
+.btn-premium:active {
+  transform: translateY(0);
+}
+
+/* Badge */
+.badge-pro {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+/* --- ANIMATIONS --- */
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes meshFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s var(--ease-apple) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s var(--ease-apple) forwards;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* --- ICON MICRO-ANIMATIONS --- */
+
+@keyframes iconFlip {
+  0% {
+    transform: rotateY(0deg);
+  }
+
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes iconBounce {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes iconSparkle {
+
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: rotate(15deg) scale(1.15);
+    opacity: 0.8;
+  }
+}
+
+/* Base style for icons to allow smooth transitions */
+.bento-card [data-lucide] {
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+}
+
+.animate-iconFlip {
+  animation: iconFlip 0.8s var(--ease-apple);
+}
+
+/* Triggered by card hover */
+.bento-card:hover .icon-flip {
+  animation: iconFlip 0.8s var(--ease-apple);
+}
+
+.bento-card:hover .icon-bounce {
+  animation: iconBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bento-card:hover .icon-sparkle {
+  animation: iconSparkle 1s ease-in-out infinite;
+}
+
+/* --- AMBIENT FLOATING CARDS --- */
+
+@keyframes ambientFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.float-slow {
+  animation: ambientFloat 8s ease-in-out infinite;
+}
+
+.float-medium {
+  animation: ambientFloat 6s ease-in-out infinite;
+}
+
+.float-fast {
+  animation: ambientFloat 4s ease-in-out infinite;
+}
+
+/* Ensure hover lift overrides ambient float correctly */
+.bento-card.float-slow:hover,
+.bento-card.float-medium:hover,
+.bento-card.float-fast:hover {
+  animation-play-state: paused;
+}
+
+/* Scroll Reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s var(--ease-apple), transform 0.8s var(--ease-apple);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delays */
+.delay-100 {
+  transition-delay: 100ms;
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  transition-delay: 200ms;
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  transition-delay: 300ms;
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  transition-delay: 400ms;
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  transition-delay: 500ms;
+  animation-delay: 500ms;
+}
+
+.delay-600 {
+  transition-delay: 600ms;
+  animation-delay: 600ms;
+}
+
+/* --- CARD HOVER LIFT (enhanced) --- */
+.bento-card {
+  will-change: transform;
+}
+
+.bento-card:hover {
+  transform: translateY(-5px) scale(1.005);
+  box-shadow:
+    0 20px 40px -10px rgba(37, 99, 235, 0.10),
+    0 8px 16px -4px rgba(0, 0, 0, 0.06);
+}
+
+/* --- SHIMMER SCAN LINE --- */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.shimmer-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.6) 50%, transparent 100%);
+  animation: shimmer 2s infinite;
+}
+
+/* --- SCORE BAR FILL --- */
+.score-bar {
+  width: 0%;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- MAGNETIC BUTTON EFFECTS --- */
+.m-btn {
+  position: relative;
+  overflow: hidden;
+  /* GPU acceleration for smooth JS transform */
+  will-change: transform; 
+}
+.m-glow {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle closest-side, rgba(255, 255, 255, 0.4), transparent);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  mix-blend-mode: overlay;
+}
+.m-btn:hover .m-glow {
+  opacity: 1;
+}
+
+/* --- 3D PARALLAX CARDS --- */
+.preserve-3d {
+  transform-style: preserve-3d;
+  perspective: 2000px; /* Strong perspective for depth */
+}
+.card-3d {
+  /* Hardware acceleration and smooth return transition when mouse leaves */
+  will-change: transform;
+  transform-style: preserve-3d;
+  transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.2s ease;
+}
+
+/* --- HERO ANIMATED ORBIT VISUALIZATION --- */
+.orbit-container {
+  perspective: 1000px;
+}
+
+.orbit-ring {
+  transform-style: preserve-3d;
+}
+
+@keyframes spinOrbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes spinOrbitReverse {
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+@keyframes keepUpright {
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+@keyframes keepUprightReverse {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Base Utility Classes for Animation */
+.animate-spin-slow {
+  /* Ring 1 rotates normally */
+  animation: spinOrbit 30s linear infinite;
+}
+.animate-spin-slow .orbit-icon {
+  /* Icons un-rotate normally */
+  animation: keepUpright 30s linear infinite;
+}
+
+.animate-spin-medium-reverse {
+  /* Ring 2 rotates reverse */
+  animation: spinOrbitReverse 40s linear infinite;
+}
+.animate-spin-medium-reverse .orbit-icon {
+  /* Icons un-rotate reverse */
+  animation: keepUprightReverse 40s linear infinite;
+}
+
+.animate-spin-slower {
+  /* Ring 3 rotates normally */
+  animation: spinOrbit 50s linear infinite;
+}
+.animate-spin-slower .orbit-icon {
+  /* Icons un-rotate normally */
+  animation: keepUpright 50s linear infinite;
+}
+
+/* Base Icon Styling */
+.orbit-icon {
+  position: absolute;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 50%;
+  left: 50%;
+  /* The anchor for all icons is the center, then we translate them out via specific classes */
+  transform-origin: center center;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 10;
+}
+
+.orbit-icon:hover {
+  cursor: pointer;
+  filter: brightness(1.2);
+  z-index: 30;
+  /* Hover scale managed by adding scale locally */
+}
+
+/* Distribute Icons on Ring 1 (Inner) */
+.icon-1 { margin-top: -50%; margin-left: 0; } /* Top */
+.icon-2 { margin-top: 25%; margin-left: 43.3%; } /* Bottom Right */
+.icon-3 { margin-top: 25%; margin-left: -43.3%; } /* Bottom Left */
+
+/* Distribute Icons on Ring 2 (Middle) */
+.icon-4 { margin-top: -43.3%; margin-left: 25%; } /* Top Right */
+.icon-5 { margin-top: 0; margin-left: -50%; } /* Middle Left */
+.icon-6 { margin-top: 43.3%; margin-left: 25%; } /* Bottom Right */
+
+/* Distribute Icons on Ring 3 (Outer) */
+.icon-7 { margin-top: -25%; margin-left: -43.3%; } /* Top Left */
+.icon-8 { margin-top: 50%; margin-left: 0; } /* Bottom */
+.icon-9 { margin-top: -25%; margin-left: 43.3%; } /* Top Right */
+
+/* --- HERO PULSE RING (index) --- */
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+
+  70% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+}
+
+.pulse-ring {
+  animation: pulseRing 2.5s ease-out infinite;
+}
+
+/* --- STAGGER CARD ENTRANCE (viewport-triggered) --- */
+.stagger-card {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s var(--ease-apple), transform 0.65s var(--ease-apple);
+}
+
+.stagger-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- UTILITIES --- */
+.mesh-gradient-bg {
+  background: radial-gradient(circle at 0% 0%, #E0F2FE 0%, transparent 50%),
+    radial-gradient(circle at 100% 0%, #F3E8FF 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, #E0E7FF 0%, transparent 50%),
+    radial-gradient(circle at 0% 100%, #FAE8FF 0%, transparent 50%);
+  background-size: 150% 150%;
+  animation: meshFlow 20s ease infinite;
+}
+
+
+/* Custom Scrollbar for Dropdowns and Lists */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+/* Hide scrollbar for horizontally scrolling containers like the Recommended Events carousel */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+/* --- Pro Animation Suite --- */
+
+/* 1. Glass Sweep (Shimmer) */
+.glass-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-sweep::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  background: linear-gradient(to right,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent);
+  transform: rotate(30deg);
+  transition: 0.8s;
+  pointer-events: none;
+}
+
+.glass-sweep:hover::after {
+  left: 130%;
+}
+
+[data-theme='dark'] .glass-sweep::after {
+  background: linear-gradient(to right,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent);
+}
+
+/* 2. 3D Tilt Core Utility */
+.tilt-card {
+  transition: transform 0.4s var(--spring-easing), box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+/* 3. Glow Tracking (JS powered light) */
+.glow-spotlight {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle at center, rgba(37, 99, 235, 0.15), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 1;
+  mix-blend-mode: soft-light;
+}
+
+.bento-card:hover .glow-spotlight,
+.tilt-card:hover .glow-spotlight {
+  opacity: 1;
+}
+
+/* 4. Table Row Stagger */
+.tr-cascade {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.tr-cascade.is-visible {
+  animation: cascadeIn 0.6s var(--spring-easing) forwards;
+}
+
+@keyframes cascadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 5. Magnet Link */
+.btn-magnetic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s linear;
+}
+
+/* Utility Delays */
+.delay-50 {
+  animation-delay: 50ms;
+  transition-delay: 50ms;
+}
+
+.delay-150 {
+  animation-delay: 150ms;
+  transition-delay: 150ms;
+}
+
+.delay-250 {
+  animation-delay: 250ms;
+  transition-delay: 250ms;
+}
+
+/* 6. Vertical Path & HUD Animations */
+@keyframes grow-vertical {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+@keyframes particle-flow {
+    0% { top: 0; opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+@keyframes draw-flow {
+    from { stroke-dashoffset: 200; }
+    to { stroke-dashoffset: 0; }
+}
